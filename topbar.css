@@ -1,0 +1,384 @@
+/* Topbar minimalista del CRM */
+.wa-crm-topbar {
+    position: fixed;
+    top: 0;
+    left: 380px; /* Posicionado a la derecha del sidebar */
+    width: calc(100vw - 380px);
+    height: 50px;
+    background: #f0f2f5;
+    border-bottom: 1px solid #e4e6ea;
+    z-index: 10000;
+    display: none; /* Oculto por defecto */
+    align-items: center;
+    padding: 0 16px;
+    gap: 24px;
+    transition: all 0.3s ease;
+}
+
+/* Mostrar topbar cuando el sidebar esté activo */
+body:has(.wa-crm-sidebar) .wa-crm-topbar,
+.wa-crm-sidebar:not(.collapsed) ~ .wa-crm-topbar {
+    display: flex;
+}
+
+/* Sección de atendentes */
+.attendees-section {
+    flex-shrink: 0;
+}
+
+.attendees-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #667781;
+    letter-spacing: 0.3px;
+}
+
+/* Contenedor de filtros y etiquetas */
+.filters-and-tags-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.filters-and-tags-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Filtros de chat */
+.chat-filters {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.filter-btn {
+    padding: 6px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #667781;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background: #f5f6f6;
+    color: #111b21;
+}
+
+.filter-btn.active {
+    background: #00a884;
+    color: #ffffff;
+}
+
+/* Contenedor de etiquetas dinámicas */
+.tags-container {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+/* Etiquetas individuales - estilo como en la imagen de referencia */
+.crm-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 16px;
+    color: #667781;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.crm-tag:hover {
+    background: #f5f6f6;
+    color: #111b21;
+}
+
+.crm-tag.active {
+    background: var(--tag-color, #00a884);
+    color: #ffffff;
+}
+
+.tag-color {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tag-color, #00a884);
+    flex-shrink: 0;
+}
+
+.tag-name {
+    font-weight: 500;
+}
+
+.crm-tag.active .tag-color {
+    background: #ffffff;
+}
+
+/* Botón agregar etiquetas */
+.add-tag-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: #f0f2f5;
+    border: 1px solid #d1d7db;
+    border-radius: 50%;
+    color: #667781;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.add-tag-btn:hover {
+    background: #e4e6ea;
+    border-color: #bcc3c9;
+    color: #111b21;
+}
+
+.plus-icon {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+    .wa-crm-topbar {
+        background: #2a2f32;
+        border-bottom-color: #3b4a54;
+    }
+    
+    .attendees-text {
+        color: #aebac1;
+    }
+    
+    .filter-btn {
+        color: #aebac1;
+    }
+    
+    .filter-btn:hover {
+        background: #3b4a54;
+        color: #d1d7db;
+    }
+    
+    .filter-btn.active {
+        background: #00a884;
+        color: #ffffff;
+    }
+    
+    .crm-tag {
+        background: var(--tag-color, #00a884);
+        color: #ffffff;
+        opacity: 0.9;
+    }
+    
+    .crm-tag:hover {
+        opacity: 1;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    .crm-tag.active {
+        opacity: 1;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+    }
+    
+    .add-tag-btn {
+        background: #3b4a54;
+        border-color: #54656f;
+        color: #aebac1;
+    }
+    
+    .add-tag-btn:hover {
+        background: #42545c;
+        border-color: #667781;
+        color: #d1d7db;
+    }
+}
+
+/* Ajustes responsive */
+@media (max-width: 1200px) {
+    .wa-crm-topbar {
+        left: 320px;
+        width: calc(100vw - 320px);
+    }
+}
+
+@media (max-width: 768px) {
+    .wa-crm-topbar {
+        left: 280px;
+        width: calc(100vw - 280px);
+        height: 45px;
+        padding: 0 12px;
+        gap: 16px;
+    }
+    
+    .filter-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+    
+    .crm-tag {
+        padding: 3px 8px;
+        font-size: 11px;
+    }
+    
+    .attendees-text {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wa-crm-topbar {
+        left: 0;
+        width: 100vw;
+        height: 40px;
+        padding: 0 8px;
+        gap: 12px;
+    }
+    
+    .filter-btn {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+    
+    .crm-tag {
+        padding: 2px 6px;
+        font-size: 10px;
+    }
+    
+    .attendees-text {
+        font-size: 12px;
+    }
+    
+    .add-tag-btn {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .plus-icon {
+        font-size: 14px;
+    }
+}
+
+/* Ajustar WhatsApp Web cuando el topbar esté visible */
+body:has(.wa-crm-topbar) #app {
+    margin-top: 50px !important;
+    transition: margin-top 0.3s ease;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wa-crm-topbar {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Estados de hover y activo mejorados */
+.filter-btn,
+.crm-tag,
+.add-tag-btn {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll suave para etiquetas */
+.tags-container {
+    scroll-behavior: smooth;
+}
+
+/* ===== BOTÓN DE FIRMA AUTOMÁTICA ===== */
+.signature-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #f5f6f6;
+    border: 1px solid #e4e6ea;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #667781;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    min-width: 80px;
+}
+
+.signature-toggle-btn:hover {
+    background: #e9ebef;
+    border-color: #d1d7db;
+}
+
+.signature-toggle-btn.active {
+    background: #00a884;
+    border-color: #00a884;
+    color: #ffffff;
+}
+
+.signature-toggle-btn.active .signature-status {
+    color: #ffffff;
+}
+
+.signature-icon {
+    font-size: 14px;
+}
+
+.signature-text {
+    font-weight: 500;
+}
+
+.signature-status {
+    font-size: 11px;
+    font-weight: 600;
+    color: #8696a0;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+}
+
+.signature-toggle-btn.active .signature-status {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Efecto de pulso cuando está activo */
+.signature-toggle-btn.active {
+    animation: signaturePulse 2s infinite;
+}
+
+@keyframes signaturePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 168, 132, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 4px rgba(0, 168, 132, 0);
+    }
+}
+
+ 

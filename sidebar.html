@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp CRM Sidebar</title>
+</head>
+<body>
+    <div class="wa-crm-sidebar-container">
+        <!-- Header Profesional -->
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">💬</div>
+                <span class="logo-text">CRM Pro</span>
+            </div>
+            <button class="toggle-btn" id="sidebarToggle" title="Contraer/Expandir">
+                <span class="toggle-icon">⟨</span>
+            </button>
+        </div>
+
+        <!-- Sección de Autenticación -->
+        <div class="auth-section" id="authSection">
+            <div class="auth-container" id="authContainer">
+                <!-- Estado de carga -->
+                <div class="auth-loading" id="authLoading">
+                    <div class="auth-loading-spinner"></div>
+                    <div class="auth-loading-text">Conectando...</div>
+                </div>
+
+                <!-- Formulario de Login -->
+                <div class="auth-form" id="authLoginForm" style="display: none;">
+                    <div class="auth-header">
+                        <div class="auth-logo">🔐</div>
+                        <h3>Iniciar Sesión</h3>
+                        <p>Accede a tu cuenta CRM</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" placeholder="tu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Contraseña</label>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full" id="loginBtn">
+                            <span class="btn-text">Iniciar Sesión</span>
+                            <span class="btn-loading" style="display: none;">⏳</span>
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <button class="btn-link" id="showRegisterForm">¿No tienes cuenta? Regístrate</button>
+                        <button class="btn-link" id="forgotPasswordBtn">¿Olvidaste tu contraseña?</button>
+                    </div>
+                </div>
+
+                <!-- Formulario de Registro -->
+                <div class="auth-form" id="authRegisterForm" style="display: none;">
+                    <div class="auth-header">
+                        <div class="auth-logo">📝</div>
+                        <h3>Crear Cuenta</h3>
+                        <p>Únete a CRM Pro</p>
+                    </div>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Nombre</label>
+                            <input type="text" id="registerName" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" placeholder="tu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Contraseña</label>
+                            <input type="password" id="registerPassword" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPasswordConfirm">Confirmar Contraseña</label>
+                            <input type="password" id="registerPasswordConfirm" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full" id="registerBtn">
+                            <span class="btn-text">Crear Cuenta</span>
+                            <span class="btn-loading" style="display: none;">⏳</span>
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <button class="btn-link" id="showLoginForm">¿Ya tienes cuenta? Inicia sesión</button>
+                    </div>
+                </div>
+
+                <!-- Usuario Autenticado -->
+                <div class="auth-user" id="authUser" style="display: none;">
+                    <!-- Esta sección ya no se usará, pero se deja para compatibilidad -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Pestañas Dinámicas tipo WhatsApp -->
+        <div class="tabs-section" id="tabsSection">
+            <div class="search-row">
+                <input type="text" 
+                       class="search-input" 
+                       id="searchInput" 
+                       placeholder="🔍 Buscar contactos...">
+            </div>
+            <div class="tabs-container" id="tabsContainer">
+                <div class="tabs-scroll" id="tabsScroll">
+                    <!-- Las pestañas se generan dinámicamente -->
+                    <button class="tab-item active" data-filter="all">
+                        <span class="tab-text">Todos</span>
+                        <span class="tab-count">0</span>
+                    </button>
+                </div>
+                <button class="tab-add-btn" id="addTabBtn" title="Nueva etiqueta">
+                    <span>+</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navegación Principal -->
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <div class="nav-item active" data-section="dashboard" title="Dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </div>
+            
+            <div class="nav-item" data-section="kanban" title="Vista Kanban">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Kanban</span>
+            </div>
+            
+            <div class="nav-item" data-section="contacts" title="Contactos">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Contactos</span>
+            </div>
+            
+            <!-- Etiquetas ahora se manejan en el topbar -->
+            <!-- <div class="nav-item" data-section="tags" title="Etiquetas">
+                <span class="nav-icon">🏷️</span>
+                <span class="nav-text">Etiquetas</span>
+            </div> -->
+            
+            <div class="nav-item" data-section="templates" title="Plantillas">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Plantillas</span>
+            </div>
+            
+            <div class="nav-item" data-section="analytics" title="Analíticas">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Analíticas</span>
+            </div>
+            
+            <div class="nav-item" data-section="automations" title="Automatizaciones">
+                <span class="nav-icon">🔄</span>
+                <span class="nav-text">Automaciones</span>
+            </div>
+            
+            <div class="nav-item" data-section="settings" title="Configuración">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Configuración</span>
+            </div>
+            
+            <div class="nav-item" data-section="devices" title="Dispositivos y Firmas">
+                <span class="nav-icon">📱</span>
+                <span class="nav-text">Dispositivos</span>
+            </div>
+        </nav>
+
+        <!-- Contenido Principal -->
+        <div class="sidebar-content" id="sidebar-content">
+            <!-- Dashboard Section -->
+            <div class="content-section active" id="dashboard">
+                <div class="section-header">
+                    <h3>Dashboard</h3>
+                    <button class="btn-primary" id="refreshDashboard">🔄 Actualizar</button>
+                </div>
+                <div class="section-body">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number" id="totalContacts">0</span>
+                            <span class="stat-label">Contactos</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="totalTags">0</span>
+                            <span class="stat-label">Etiquetas</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="totalTemplates">0</span>
+                            <span class="stat-label">Plantillas</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="todayChats">0</span>
+                            <span class="stat-label">Chats Hoy</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Actividad Reciente -->
+                    <div class="recent-activity">
+                        <h4 style="margin-bottom: 16px; color: var(--text-primary); font-size: 18px;">Actividad Reciente</h4>
+                        <div id="recentActivityList">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">📱</div>
+                                <div class="empty-state-text">No hay actividad reciente</div>
+                                <div class="empty-state-subtext">Los chats aparecerán aquí cuando interactúes con WhatsApp</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Kanban CRM -->
+            <div class="content-section" id="kanban">
+                <div class="kanban-header-main">
+                    <h2>🎯 Kanban CRM Profesional</h2>
+                    <div class="kanban-actions">
+                        <button class="kanban-expand-btn" id="expandKanbanBtn">⛶ Pantalla Completa</button>
+                        <button class="btn-primary btn-sm" id="addContactBtn">➕ Nuevo</button>
+                        <button class="btn-secondary btn-sm" id="refreshKanban">🔄</button>
+                    </div>
+                </div>
+                
+                <div class="kanban-wrapper">
+                    <div class="kanban-container" id="kanbanContainer">
+                        <!-- Vista previa del Kanban CRM -->
+                        <div style="text-align: center; padding: 40px; color: #e2e8f0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 12px; margin: 16px;">
+                            <div style="font-size: 48px; margin-bottom: 24px;">📋</div>
+                            <h3 style="color: #f8fafc; font-size: 24px; font-weight: 700; margin-bottom: 8px;">Kanban CRM Profesional</h3>
+                            <p style="color: #94a3b8; font-size: 16px; margin-bottom: 24px;">Gestión avanzada de contactos con etiquetas dinámicas</p>
+                            <div style="margin-top: 24px;">
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 800px; margin: 0 auto;">
+                                    <div style="background: linear-gradient(135deg, #3b82f6, #2563eb); padding: 20px; border-radius: 12px; border: 1px solid #1e40af; position: relative; overflow: hidden;">
+                                        <div style="position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);"></div>
+                                        <div style="position: relative; z-index: 2;">
+                                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                                <span style="font-size: 18px;">📝</span>
+                                                <span style="color: white; font-weight: 600; font-size: 14px;">Sin Etiqueta</span>
+                                            </div>
+                                            <div style="background: rgba(255,255,255,0.2); color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; display: inline-block;">125</div>
+                                        </div>
+                                    </div>
+                                    <div style="background: linear-gradient(135deg, #10b981, #059669); padding: 20px; border-radius: 12px; border: 1px solid #047857; position: relative; overflow: hidden;">
+                                        <div style="position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);"></div>
+                                        <div style="position: relative; z-index: 2;">
+                                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                                <span style="font-size: 18px;">🏷️</span>
+                                                <span style="color: white; font-weight: 600; font-size: 14px;">Clientes</span>
+                                            </div>
+                                            <div style="background: rgba(255,255,255,0.2); color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; display: inline-block;">89</div>
+                                        </div>
+                                    </div>
+                                    <div style="background: linear-gradient(135deg, #f59e0b, #d97706); padding: 20px; border-radius: 12px; border: 1px solid #b45309; position: relative; overflow: hidden;">
+                                        <div style="position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);"></div>
+                                        <div style="position: relative; z-index: 2;">
+                                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                                <span style="font-size: 18px;">🏷️</span>
+                                                <span style="color: white; font-weight: 600; font-size: 14px;">Prospectos</span>
+                                            </div>
+                                            <div style="background: rgba(255,255,255,0.2); color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; display: inline-block;">45</div>
+                                        </div>
+                                    </div>
+                                    <div style="background: linear-gradient(135deg, #ef4444, #dc2626); padding: 20px; border-radius: 12px; border: 1px solid #b91c1c; position: relative; overflow: hidden;">
+                                        <div style="position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);"></div>
+                                        <div style="position: relative; z-index: 2;">
+                                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                                <span style="font-size: 18px;">🏷️</span>
+                                                <span style="color: white; font-weight: 600; font-size: 14px;">No Calificados</span>
+                                            </div>
+                                            <div style="background: rgba(255,255,255,0.2); color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; display: inline-block;">23</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 32px; padding: 20px; background: rgba(59, 130, 246, 0.1); border: 1px solid #3b82f6; border-radius: 8px; text-align: left;">
+                                <h4 style="color: #3b82f6; font-size: 16px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                    ✨ Características Avanzadas
+                                </h4>
+                                <ul style="color: #cbd5e1; font-size: 14px; line-height: 1.6; margin: 0; padding-left: 20px;">
+                                    <li>🏷️ <strong>Columnas dinámicas</strong> basadas en etiquetas de WhatsApp</li>
+                                    <li>🖱️ <strong>Drag & Drop</strong> avanzado con animaciones fluidas</li>
+                                    <li>📝 <strong>Notas del equipo</strong> compartidas por contacto</li>
+                                    <li>📅 <strong>Agendamiento</strong> con notificaciones automáticas</li>
+                                    <li>⏰ <strong>Mensajes programados</strong> con calendario integrado</li>
+                                    <li>🎨 <strong>Diseño profesional</strong> y responsivo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contactos Section -->
+            <div class="content-section" id="contacts">
+                <div class="section-header">
+                    <h3>Gestión de Contactos</h3>
+                    <button class="btn-primary" id="importContactsBtn">📥 Importar</button>
+                </div>
+                <div class="section-body">
+                    <div id="contactsList">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">👥</div>
+                            <div class="empty-state-text">No hay contactos registrados</div>
+                            <div class="empty-state-subtext">Los contactos aparecerán automáticamente cuando chatees en WhatsApp</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etiquetas ahora se gestionan desde el topbar -->
+            <div class="content-section" id="tags">
+                <div class="section-header">
+                    <h3>Etiquetas - Administradas desde el Topbar</h3>
+                </div>
+                <div class="section-body">
+                    <div style="text-align: center; padding: 40px; color: #667781; background: #f8f9fa; border-radius: 8px;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">🏷️</div>
+                        <h4 style="color: #333; margin-bottom: 8px;">Etiquetas en el Topbar</h4>
+                        <p style="margin-bottom: 16px;">La gestión de etiquetas ahora se realiza desde la barra superior (topbar) para una experiencia más fluida.</p>
+                        <div style="background: #e3f2fd; padding: 16px; border-radius: 8px; border-left: 4px solid #2196f3;">
+                            <strong>📍 Ubicación:</strong> Busca las etiquetas en la barra superior de WhatsApp
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Templates Section Mejorado -->
+            <div class="content-section" id="templates">
+                <div class="section-header">
+                    <h3>Plantillas de Mensajes</h3>
+                    <button class="btn-primary" id="addTemplateBtn">➕ Nueva Plantilla</button>
+                </div>
+                <div class="section-body">
+                    <div class="templates-container" id="templatesContainer">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📄</div>
+                            <div class="empty-state-text">No hay plantillas creadas</div>
+                            <div class="empty-state-subtext">Crea plantillas para responder más rápido</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div class="content-section" id="analytics">
+                <div class="section-header">
+                    <h3>Analíticas y Reportes</h3>
+                    <button class="btn-secondary" id="exportReportBtn">📊 Exportar</button>
+                </div>
+                <div class="section-body">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number" id="weeklyChats">0</span>
+                            <span class="stat-label">Chats esta semana</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="avgResponseTime">0</span>
+                            <span class="stat-label">Tiempo respuesta</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="conversionRate">0%</span>
+                            <span class="stat-label">Tasa conversión</span>
+                        </div>
+                    </div>
+                    <div class="coming-soon">
+                        <div>📈 Gráficos y métricas avanzadas</div>
+                        <div style="margin-top: 8px; font-size: 12px;">Próximamente disponible</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automations Section -->
+            <div class="content-section" id="automations">
+                <div class="section-header">
+                    <h3>Automatizaciones</h3>
+                    <button class="btn-primary" id="createAutomationBtn">⚡ Nueva Automatización</button>
+                </div>
+                <div class="section-body">
+                    <div class="coming-soon">
+                        <div>🤖 Respuestas automáticas y flujos de trabajo</div>
+                        <div style="margin-top: 8px; font-size: 12px;">Próximamente disponible</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section Mejorado -->
+            <div class="content-section" id="settings">
+                <div class="section-header">
+                    <h3>Configuración</h3>
+                    <button class="btn-secondary" id="resetSettingsBtn">🔄 Restaurar</button>
+                </div>
+                <div class="user-minimal" id="userMinimal" style="display: none; margin-bottom: 18px;">
+                    <div class="user-minimal-avatar" id="userMinimalAvatar">👤</div>
+                    <div class="user-minimal-email" id="userMinimalEmail">usuario@email.com</div>
+                    <button class="user-minimal-logout" id="userMinimalLogout" title="Cerrar sesión">⎋</button>
+                </div>
+                <div class="setting-group">
+                    <h4 style="margin-bottom: 12px; color: var(--text-primary); font-size: 16px;">Apariencia</h4>
+                    <div class="setting-item">
+                        <label>
+                            <span>Tema</span>
+                            <select id="themeSelect" style="margin-left: auto; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-background); color: var(--text-primary);">
+                                <option value="light">Claro</option>
+                                <option value="dark">Oscuro</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <span>Idioma</span>
+                            <select id="languageSelect" style="margin-left: auto; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-background); color: var(--text-primary);">
+                                <option value="es">Español</option>
+                                <option value="en">English</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-group" style="margin-top: 24px;">
+                    <h4 style="margin-bottom: 12px; color: var(--text-primary); font-size: 16px;">Funcionalidades</h4>
+                    <div class="setting-item">
+                        <label style="display: flex; align-items: center; justify-content: space-between;">
+                            <span>Sincronización automática</span>
+                            <input type="checkbox" id="autoSyncChk" style="margin-left: auto;">
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label style="display: flex; align-items: center; justify-content: space-between;">
+                            <span>Notificaciones</span>
+                            <input type="checkbox" id="notificationsChk" style="margin-left: auto;">
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label style="display: flex; align-items: center; justify-content: space-between;">
+                            <span>Modo compacto</span>
+                            <input type="checkbox" id="compactModeChk" style="margin-left: auto;">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-group" style="margin-top: 24px;">
+                    <h4 style="margin-bottom: 12px; color: var(--text-primary); font-size: 16px;">Datos</h4>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="btn-secondary" id="syncBtn">🔄 Sincronizar</button>
+                        <button class="btn-secondary" id="exportBtn">📤 Exportar</button>
+                        <button class="btn-secondary" id="importBtn">📥 Importar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Devices Section -->
+            <div class="content-section" id="devices">
+                <div class="section-header">
+                    <h3>Dispositivos y Firmas</h3>
+                    <button class="btn-secondary" id="refreshDevicesBtn">🔄 Actualizar</button>
+                </div>
+                <div class="section-body">
+                    <!-- Configuración del dispositivo actual -->
+                    <div class="setting-group">
+                        <h4 style="margin-bottom: 12px; color: var(--text-primary); font-size: 16px;">Este Dispositivo</h4>
+                        <div id="currentDeviceInfo" class="device-info-card">
+                            <div class="device-header">
+                                <span class="device-icon">📱</span>
+                                <div class="device-details">
+                                    <div class="device-name" id="currentDeviceName">Sin configurar</div>
+                                    <div class="device-description" id="currentDeviceDescription">Configura este dispositivo</div>
+                                </div>
+                                <button class="btn-primary btn-sm" id="configureDeviceBtn">⚙️ Configurar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuración de firmas -->
+                    <div class="setting-group" style="margin-top: 24px;">
+                        <h4 style="margin-bottom: 12px; color: var(--text-primary); font-size: 16px;">Firmas Automáticas</h4>
+                        <div class="setting-item">
+                            <label style="display: flex; align-items: center; justify-content: space-between;">
+                                <span>Activar firmas automáticas</span>
+                                <input type="checkbox" id="signatureEnabledChk" style="margin-left: auto;">
+                            </label>
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+                                Agrega automáticamente tu nickname al final de los mensajes
+                            </div>
+                        </div>
+                        
+                        <div class="signature-config" id="signatureConfig" style="display: none; margin-top: 16px;">
+                            <div class="setting-item">
+                                <label>
+                                    <span>Formato de firma</span>
+                                    <select id="signatureFormatSelect" style="margin-left: auto; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-background); color: var(--text-primary);">
+                                        <option value="suffix">Al final (Mensaje - Nombre)</option>
+                                        <option value="prefix">Al inicio (Nombre - Mensaje)</option>
+                                        <option value="custom">Personalizada</option>
+                                    </select>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item" id="customSignatureContainer" style="display: none;">
+                                <label>
+                                    <span>Plantilla personalizada</span>
+                                </label>
+                                <input type="text" id="customSignatureTemplate" placeholder="ej: Saludos, {{nickname}}" style="width: 100%; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-background); color: var(--text-primary);">
+                                <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+                                    Usa {{nickname}} donde quieras que aparezca tu nombre
+                                </div>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label>
+                                    <span>Separador</span>
+                                </label>
+                                <input type="text" id="signatureSeparator" placeholder=" - " value=" - " style="width: 100%; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-background); color: var(--text-primary);">
+                            </div>
+                            
+                            <!-- Preview de la firma -->
+                            <div class="signature-preview" id="signaturePreview" style="background: var(--surface-color); padding: 12px; border-radius: 8px; border-left: 4px solid var(--primary-color); margin-top: 16px;">
+                                <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Vista previa:</div>
+                                <div id="signaturePreviewText" style="font-style: italic; color: var(--text-secondary);">
+                                    Configura tu nickname para ver la vista previa
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de dispositivos -->
+                    <div class="setting-group" style="margin-top: 24px;">
+                        <h4 style="margin-bottom: 12px; color: var(--text-primary); font-size: 16px;">Todos los Dispositivos</h4>
+                        <div id="devicesListContainer">
+                            <div class="loading" id="devicesLoading">
+                                Cargando dispositivos...
+                            </div>
+                            <div id="devicesList" style="display: none;">
+                                <!-- Los dispositivos se cargan dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Configuración de Dispositivo -->
+    <div class="modal" id="deviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="deviceModalTitle">Configurar Dispositivo</h3>
+                <button class="modal-close" id="closeDeviceModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="deviceNickname">Nickname *</label>
+                    <input type="text" id="deviceNickname" placeholder="ej: Juan, María, Soporte1" maxlength="50" required>
+                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
+                        Este nombre aparecerá en las firmas automáticas
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deviceDescription">Descripción (opcional)</label>
+                    <input type="text" id="deviceDescription" placeholder="ej: PC Principal, Tablet Soporte" maxlength="100">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelDeviceBtn">Cancelar</button>
+                <button class="btn-primary" id="saveDeviceBtn">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Etiquetas removido - funcionalidad movida al topbar -->
+
+    <!-- Modal para Plantillas -->
+    <div class="modal" id="templateModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="templateModalTitle">Nueva Plantilla</h3>
+                <button class="modal-close" id="closeTemplateModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="templateName" placeholder="Nombre de la plantilla" maxlength="50">
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <label style="font-weight: 600; color: var(--text-primary);">Categoría:</label>
+                    <select id="templateCategory" style="flex: 1; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-background); color: var(--text-primary);">
+                        <option value="general">General</option>
+                        <option value="ventas">Ventas</option>
+                        <option value="soporte">Soporte</option>
+                        <option value="marketing">Marketing</option>
+                    </select>
+                </div>
+                <textarea id="templateContent" placeholder="Contenido del mensaje. Usa {{variables}} para texto dinámico." rows="5"></textarea>
+                <div style="background: var(--surface-color); padding: 12px; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                    <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Variables disponibles:</div>
+                    <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.4;">
+                        {{nombre}} - Nombre del contacto<br>
+                        {{fecha}} - Fecha actual<br>
+                        {{hora}} - Hora actual<br>
+                        {{dia_semana}} - Día de la semana
+                    </div>
+                </div>
+                <div id="templatePreview" style="background: var(--surface-color); padding: 12px; border-radius: 8px; min-height: 60px; border: 1px solid var(--border-color);">
+                    Vista previa del mensaje...
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelTemplateBtn">Cancelar</button>
+                <button class="btn-primary" id="saveTemplateBtn">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Contactos -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="contactModalTitle">Nuevo Contacto</h3>
+                <button class="modal-close" id="closeContactModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="contactId">
+                
+                <div class="form-group">
+                    <label for="contactName">Nombre</label>
+                    <input type="text" id="contactName" placeholder="Nombre completo del contacto" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactPhone">Teléfono</label>
+                    <input type="tel" id="contactPhone" placeholder="+57 300 123 4567" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactTag">Etiqueta</label>
+                    <select id="contactTag">
+                        <option value="">Sin etiqueta</option>
+                        <!-- Las etiquetas se cargan dinámicamente -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactNotes">Notas</label>
+                    <textarea id="contactNotes" placeholder="Información adicional sobre el contacto..." rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelContactBtn">Cancelar</button>
+                <button class="btn-primary" id="saveContactBtn">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kanban Fullscreen CRM -->
+    <div id="kanbanFullscreen" class="kanban-fullscreen">
+        <div id="kanbanFullscreenContainer" class="kanban-fullscreen-content">
+            <!-- El nuevo Kanban CRM se generará dinámicamente aquí -->
+        </div>
+    </div>
+</body>
+</html> 

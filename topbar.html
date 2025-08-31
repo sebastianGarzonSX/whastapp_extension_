@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp CRM Topbar</title>
+</head>
+<body>
+    <!-- Topbar minimalista -->
+    <div id="waCrmTopbar" class="wa-crm-topbar">
+        <!-- Sección Firma Automática -->
+        <div class="attendees-section">
+            <button id="signatureToggle" class="signature-toggle-btn" title="Activar/Desactivar firma automática">
+                <span class="signature-icon">✍️</span>
+                <span class="signature-text">Firma</span>
+                <span class="signature-status" id="signatureStatus">OFF</span>
+            </button>
+        </div>
+        
+        <!-- Contenedor de filtros y etiquetas -->
+        <div class="filters-and-tags-container">
+            <!-- Filtros de chat -->
+            <div class="chat-filters" aria-label="chat-list-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="unread">No leídas</button>
+                <button class="filter-btn" data-filter="groups">Grupos</button>
+                <button class="filter-btn" data-filter="favorites">Favoritos</button>
+            </div>
+            
+            <!-- Contenedor de etiquetas dinámicas -->
+            <div class="tags-container" id="topbarTagsContainer">
+                <!-- Las etiquetas se cargarán dinámicamente aquí -->
+            </div>
+        </div>
+        
+        <!-- Botón agregar etiquetas -->
+        <button class="add-tag-btn" id="addTagBtn" title="Agregar etiqueta">
+            <span class="plus-icon">+</span>
+        </button>
+    </div>
+</body>
+</html> 

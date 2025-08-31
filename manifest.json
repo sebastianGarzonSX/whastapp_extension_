@@ -1,0 +1,134 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Web CRM Extension",
+  "version": "2.3.0",
+  "description": "Extensión CRM para WhatsApp Web - Gestión de etiquetas, plantillas y automatización",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://*.supabase.co/*",
+    "https://ujiustwxxbzyrswftysn.supabase.co/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["utils/bridge-helper.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": [
+        "services/deviceService.js", 
+        "services/subscriptionService.js", 
+        "services/teamService.js", 
+        "enhanced-kanban-crm.js",
+        "enhanced-kanban-modals.js",
+        "enhanced-kanban-calendar.js",
+        "enhanced-kanban-utils.js",
+        "enhanced-kanban-integration.js",
+        "kanban-drag-fix.js",
+        "sidebar-no-modules.js", 
+        "topbar.js", 
+        "content.js",
+        "test-calendar.js"
+        
+      ],
+      "css": ["sidebar.css", "topbar.css", "enhanced-kanban-styles.css", "enhanced-calendar-styles.css"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["utils/simple-labels-bridge.js"],
+      "run_at": "document_end",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["utils/contacts-bridge.js"],
+      "run_at": "document_end",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["auto-init-topbar.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["debug-topbar.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["message-interceptor-fixed.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["signature-debug-helper.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["bulletproof-message-interceptor.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "WhatsApp CRM",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sidebar.html",
+        "topbar.html",
+        "config/*",
+        "services/*",
+        "utils/*",
+        "utils/contacts-bridge.js",
+        "assets/*",
+        "auto-init-topbar.js",
+        "debug-topbar.js",
+        "message-interceptor-fixed.js",
+        "signature-debug-helper.js",
+        "bulletproof-message-interceptor.js",
+        "enhanced-kanban-crm.js",
+        "enhanced-kanban-modals.js",
+        "enhanced-kanban-utils.js",
+        "enhanced-kanban-integration.js",
+        "enhanced-kanban-styles.css",
+        "kanban-drag-fix.js",
+        "drag-drop-final-fix.js",
+        "node_modules/@wppconnect/wa-js/dist/wppconnect-wa.js"
+      ],
+      "matches": ["https://web.whatsapp.com/*"]
+    }
+  ]
+} 

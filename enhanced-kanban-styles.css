@@ -1,0 +1,354 @@
+/* ENHANCED KANBAN STYLES - REFACTORIZACIÓN VISUAL DRAMÁTICA */
+
+/* Reset y base para kanban */
+.enhanced-kanban-board * {
+    box-sizing: border-box;
+}
+
+/* Estilos globales para efectos modernos */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Columnas del kanban - Espaciado mejorado */
+.kanban-column {
+    position: relative;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+.kanban-column .column-body {
+    /* Espaciado consistente entre cards */
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    
+    /* Prevenir overflow y scroll suave */
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-behavior: smooth !important;
+    
+    /* Padding optimizado */
+    padding: 16px !important;
+    
+    /* Altura fija para evitar crecimiento */
+    min-height: 200px !important;
+    max-height: calc(100vh - 220px) !important;
+}
+
+/* Contact cards - Diseño moderno glassmorphism */
+.contact-card.modern-card {
+    /* Flexbox para evitar solapamiento */
+    flex-shrink: 0 !important;
+    
+    /* Márgenes y padding consistentes */
+    margin: 0 !important;
+    margin-bottom: 0 !important;
+    
+    /* Transform para hardware acceleration */
+    transform: translateZ(0) !important;
+    will-change: transform, box-shadow !important;
+    
+    /* Aislamiento visual */
+    isolation: isolate !important;
+    
+    /* Altura mínima para consistencia */
+    min-height: 200px !important;
+    
+    /* Espaciado interno optimizado */
+    padding: 20px !important;
+    
+    /* Border radius moderno */
+    border-radius: 20px !important;
+    
+    /* Transiciones avanzadas */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    
+    /* Glassmorphism effect */
+    background: linear-gradient(135deg, 
+        rgba(30, 41, 59, 0.9) 0%, 
+        rgba(51, 65, 85, 0.8) 50%, 
+        rgba(71, 85, 105, 0.9) 100%) !important;
+    
+    /* Modern borders */
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    
+    /* Advanced shadows */
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.12),
+        0 4px 16px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+    
+    /* Backdrop blur */
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+}
+
+/* Estados de hover espectaculares */
+.contact-card.modern-card:hover {
+    transform: translateY(-12px) scale(1.03) rotateX(8deg) translateZ(0) !important;
+    z-index: 10 !important;
+    
+    /* Enhanced shadows on hover */
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.25),
+        0 12px 24px rgba(59, 130, 246, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 0 1px rgba(59, 130, 246, 0.3) !important;
+    
+    /* Glow effect */
+    border-color: rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Hover effects for modern buttons */
+.modern-btn:hover .modern-shine {
+    transform: translateX(100%) !important;
+}
+
+.modern-btn:active {
+    transform: translateY(-1px) scale(0.98) !important;
+}
+
+/* Estados de drag más visuales */
+.contact-card.dragging {
+    transform: rotate(3deg) scale(0.95) translateZ(0) !important;
+    z-index: 1000 !important;
+    opacity: 0.7 !important;
+    cursor: grabbing !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25) !important;
+    border-color: #10b981 !important;
+    background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%) !important;
+}
+
+/* Columnas en estado de drag over */
+.kanban-column.drag-over {
+    border-color: #10b981 !important;
+    border-width: 3px !important;
+    transform: scale(1.02) translateZ(0) !important;
+    box-shadow: 0 12px 35px rgba(16, 185, 129, 0.2) !important;
+}
+
+.kanban-column.drag-over .column-body {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.02) 100%) !important;
+    border: 2px dashed #10b981 !important;
+    border-radius: 12px !important;
+}
+
+/* Indicadores de drag */
+.kanban-column.drag-indicator {
+    animation: dragPulse 1.5s infinite;
+}
+
+@keyframes dragPulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0.1); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Scrollbars personalizados */
+.column-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.column-body::-webkit-scrollbar-track {
+    background: #1f2937;
+    border-radius: 3px;
+}
+
+.column-body::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border-radius: 3px;
+    transition: background-color 0.2s ease;
+}
+
+.column-body::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+}
+
+/* Headers de contactos optimizados */
+.contact-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+/* Avatares optimizados */
+.contact-header img {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    border: 2px solid #e2e8f0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    object-fit: cover !important;
+    flex-shrink: 0 !important;
+}
+
+/* Nombres de contactos optimizados */
+.contact-name {
+    color: #1e293b !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 3px !important;
+    word-wrap: break-word !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    max-width: 100% !important;
+}
+
+/* Etiquetas de contactos optimizadas */
+.contact-labels {
+    margin-bottom: 12px !important;
+    padding: 10px !important;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+    border-radius: 10px !important;
+    border-left: 3px solid #3b82f6 !important;
+}
+
+.labels-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+}
+
+.contact-label {
+    padding: 4px 8px !important;
+    border-radius: 12px !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    white-space: nowrap !important;
+}
+
+/* Indicadores de estado optimizados */
+.contact-indicators {
+    display: flex !important;
+    gap: 6px !important;
+    margin-bottom: 12px !important;
+    flex-wrap: wrap !important;
+}
+
+.status-badge {
+    font-size: 10px !important;
+    padding: 4px 8px !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+}
+
+/* Botones de acción optimizados */
+.contact-actions {
+    display: grid !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+}
+
+.action-btn {
+    border: none !important;
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+    font-size: 11px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    min-height: 32px !important;
+}
+
+/* Hover effects para botones */
+.action-btn:hover {
+    transform: translateY(-2px) !important;
+}
+
+/* Responsividad mejorada */
+@media (max-width: 1200px) {
+    .kanban-column {
+        min-width: 300px !important;
+        max-width: 350px !important;
+    }
+    
+    .contact-card {
+        min-height: 160px !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .kanban-column {
+        min-width: 280px !important;
+        max-width: 320px !important;
+    }
+    
+    .column-body {
+        padding: 12px !important;
+        gap: 10px !important;
+    }
+    
+    .contact-card {
+        padding: 14px !important;
+        min-height: 150px !important;
+    }
+}
+
+/* Animaciones suaves */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contact-card {
+    animation: slideInUp 0.3s ease-out;
+}
+
+/* Mejoras de performance */
+.kanban-column,
+.contact-card,
+.column-body {
+    contain: layout style paint;
+}
+
+/* Estados focus para accesibilidad */
+.contact-card:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.action-btn:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 1px;
+}
+
+/* Print styles */
+@media print {
+    .kanban-column {
+        break-inside: avoid;
+    }
+    
+    .contact-card {
+        break-inside: avoid;
+        margin-bottom: 10px;
+    }
+} 
